@@ -33,8 +33,8 @@ func GetLastError() (string, error) {
 
 	var errorResult = cWasmerLastErrorMessage(errorMessagePointer, errorLength)
 
-	if -1 == errorResult {
-		return "", errors.New("Cannot read last error")
+	if -1 == errorResult { //nolint:staticcheck
+		return "", errors.New("Cannot read last error") //nolint:staticcheck
 	}
 
 	return cGoString(errorMessagePointer), nil

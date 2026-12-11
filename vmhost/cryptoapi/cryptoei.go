@@ -916,13 +916,13 @@ func v1_4_addEC(
 		return
 	}
 
-	if !ec.IsOnCurve(x1, y1) || !ec.IsOnCurve(x2, y2) {
+	if !ec.IsOnCurve(x1, y1) || !ec.IsOnCurve(x2, y2) { //nolint:staticcheck
 		_ = vmhost.WithFault(vmhost.ErrPointNotOnCurve, context, runtime.CryptoAPIErrorShouldFailExecution())
 		return
 	}
 
 	managedType.ConsumeGasForBigIntCopy(xResult, yResult, ec.P, ec.N, ec.B, ec.Gx, ec.Gy, x1, y1, x2, y2)
-	xResultAdd, yResultAdd := ec.Add(x1, y1, x2, y2)
+	xResultAdd, yResultAdd := ec.Add(x1, y1, x2, y2) //nolint:staticcheck
 	xResult.Set(xResultAdd)
 	yResult.Set(yResultAdd)
 }
@@ -960,14 +960,14 @@ func v1_4_doubleEC(
 		_ = vmhost.WithFault(vmhost.ErrNoBigIntUnderThisHandle, context, runtime.CryptoAPIErrorShouldFailExecution())
 		return
 	}
-	if !ec.IsOnCurve(x, y) {
+	if !ec.IsOnCurve(x, y) { //nolint:staticcheck
 		_ = vmhost.WithFault(vmhost.ErrPointNotOnCurve, context, runtime.CryptoAPIErrorShouldFailExecution())
 		return
 	}
 
 	managedType.ConsumeGasForBigIntCopy(xResult, yResult, ec.P, ec.N, ec.B, ec.Gx, ec.Gy, x, y)
 
-	xResultDouble, yResultDouble := ec.Double(x, y)
+	xResultDouble, yResultDouble := ec.Double(x, y) //nolint:staticcheck
 	xResult.Set(xResultDouble)
 	yResult.Set(yResultDouble)
 }
@@ -1004,7 +1004,7 @@ func v1_4_isOnCurveEC(
 	}
 
 	managedType.ConsumeGasForBigIntCopy(ec.P, ec.N, ec.B, ec.Gx, ec.Gy, x, y)
-	if ec.IsOnCurve(x, y) {
+	if ec.IsOnCurve(x, y) { //nolint:staticcheck
 		return 1
 	}
 
@@ -1118,8 +1118,8 @@ func commonScalarBaseMultEC(
 
 	managedType.ConsumeGasForBigIntCopy(ec.P, ec.N, ec.B, ec.Gx, ec.Gy, xResult, yResult)
 
-	xResultSBM, yResultSBM := ec.ScalarBaseMult(data)
-	if !ec.IsOnCurve(xResultSBM, yResultSBM) {
+	xResultSBM, yResultSBM := ec.ScalarBaseMult(data) //nolint:staticcheck
+	if !ec.IsOnCurve(xResultSBM, yResultSBM) {       //nolint:staticcheck
 		_ = vmhost.WithFaultAndHost(host, vmhost.ErrPointNotOnCurve, runtime.CryptoAPIErrorShouldFailExecution())
 		return 1
 	}
@@ -1247,14 +1247,14 @@ func commonScalarMultEC(
 		_ = vmhost.WithFaultAndHost(host, vmhost.ErrNoBigIntUnderThisHandle, runtime.CryptoAPIErrorShouldFailExecution())
 		return 1
 	}
-	if !ec.IsOnCurve(x, y) {
+	if !ec.IsOnCurve(x, y) { //nolint:staticcheck
 		_ = vmhost.WithFaultAndHost(host, vmhost.ErrPointNotOnCurve, runtime.CryptoAPIErrorShouldFailExecution())
 		return 1
 	}
 
 	managedType.ConsumeGasForBigIntCopy(xResult, yResult, ec.P, ec.N, ec.B, ec.Gx, ec.Gy, x, y)
-	xResultSM, yResultSM := ec.ScalarMult(x, y, data)
-	if !ec.IsOnCurve(xResultSM, yResultSM) {
+	xResultSM, yResultSM := ec.ScalarMult(x, y, data) //nolint:staticcheck
+	if !ec.IsOnCurve(xResultSM, yResultSM) {          //nolint:staticcheck
 		_ = vmhost.WithFaultAndHost(host, vmhost.ErrPointNotOnCurve, runtime.CryptoAPIErrorShouldFailExecution())
 		return 1
 	}
@@ -1349,7 +1349,7 @@ func commonMarshalEC(
 	if err != nil {
 		return nil, err
 	}
-	if !ec.IsOnCurve(x, y) {
+	if !ec.IsOnCurve(x, y) { //nolint:staticcheck
 		return nil, vmhost.ErrPointNotOnCurve
 	}
 	if x.BitLen() > int(ec.BitSize) || y.BitLen() > int(ec.BitSize) {
@@ -1358,7 +1358,7 @@ func commonMarshalEC(
 
 	managedType.ConsumeGasForBigIntCopy(ec.P, ec.N, ec.B, ec.Gx, ec.Gy, x, y)
 
-	result := elliptic.Marshal(ec, x, y)
+	result := elliptic.Marshal(ec, x, y) //nolint:staticcheck
 	return result, nil
 }
 
@@ -1447,7 +1447,7 @@ func commonMarshalCompressedEC(host vmhost.VMHost,
 	if err != nil || x == nil || y == nil {
 		return nil, vmhost.ErrNoBigIntUnderThisHandle
 	}
-	if !ec.IsOnCurve(x, y) {
+	if !ec.IsOnCurve(x, y) { //nolint:staticcheck
 		return nil, vmhost.ErrPointNotOnCurve
 	}
 	if x.BitLen() > int(ec.BitSize) || y.BitLen() > int(ec.BitSize) {
@@ -1564,8 +1564,8 @@ func commonUnmarshalEC(
 
 	managedType.ConsumeGasForBigIntCopy(ec.P, ec.N, ec.B, ec.Gx, ec.Gy, xResult, yResult)
 
-	xResultU, yResultU := elliptic.Unmarshal(ec, data)
-	if xResultU == nil || yResultU == nil || !ec.IsOnCurve(xResultU, yResultU) {
+	xResultU, yResultU := elliptic.Unmarshal(ec, data)                   //nolint:staticcheck
+	if xResultU == nil || yResultU == nil || !ec.IsOnCurve(xResultU, yResultU) { //nolint:staticcheck
 		_ = vmhost.WithFaultAndHost(host, vmhost.ErrPointNotOnCurve, runtime.CryptoAPIErrorShouldFailExecution())
 		return 1
 	}
@@ -1680,7 +1680,7 @@ func commonUnmarshalCompressedEC(
 	managedType.ConsumeGasForBigIntCopy(ec.P, ec.N, ec.B, ec.Gx, ec.Gy, xResult, yResult)
 
 	xResultUC, yResultUC := elliptic.UnmarshalCompressed(ec, data)
-	if xResultUC == nil || yResultUC == nil || !ec.IsOnCurve(xResultUC, yResultUC) {
+	if xResultUC == nil || yResultUC == nil || !ec.IsOnCurve(xResultUC, yResultUC) { //nolint:staticcheck
 		_ = vmhost.WithFaultAndHost(host, vmhost.ErrPointNotOnCurve, runtime.CryptoAPIErrorShouldFailExecution())
 		return 1
 	}
@@ -1780,7 +1780,7 @@ func commonGenerateEC(
 	managedType.ConsumeGasForBigIntCopy(ec.P, ec.N, ec.B, ec.Gx, ec.Gy, xPubKey, yPubKey)
 
 	ioReader := managedType.GetRandReader()
-	result, xPubKeyGK, yPubKeyGK, err := elliptic.GenerateKey(ec, ioReader)
+	result, xPubKeyGK, yPubKeyGK, err := elliptic.GenerateKey(ec, ioReader) //nolint:staticcheck
 	if err != nil {
 		return nil, err
 	}

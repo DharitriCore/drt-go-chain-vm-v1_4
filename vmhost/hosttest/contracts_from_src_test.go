@@ -10,7 +10,7 @@ import (
 	mock "github.com/DharitriCore/drt-go-chain-vm-v1_4/mock/context"
 	"github.com/DharitriCore/drt-go-chain-vm-v1_4/mock/contracts"
 	"github.com/DharitriCore/drt-go-chain-vm-v1_4/testcommon"
-	test "github.com/DharitriCore/drt-go-chain-vm-v1_4/testcommon"
+	test "github.com/DharitriCore/drt-go-chain-vm-v1_4/testcommon" //nolint:staticcheck
 	"github.com/DharitriCore/drt-go-chain-vm-v1_4/vmhost"
 	vmMock "github.com/DharitriCore/drt-go-chain-vm-v1_4/vmhost/mock"
 	"github.com/stretchr/testify/require"

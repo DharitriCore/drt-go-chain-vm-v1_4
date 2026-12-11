@@ -163,7 +163,7 @@ func generateBigFloatsSetBigInt() {
 		_, _ = file.WriteString("BigFloatSetBigIntTest@")
 		numberOfBytes := rand.Intn(200)
 		bigIntBytes := make([]byte, numberOfBytes)
-		rand.Read(bigIntBytes)
+		rand.Read(bigIntBytes) //nolint:staticcheck
 
 		hexEncodedBytes := hex.EncodeToString(bigIntBytes)
 		_, _ = file.WriteString(hexEncodedBytes + ":4000000" + "\n")
@@ -209,7 +209,7 @@ func generateDataForBigFloatPow() {
 
 		//exponent
 		exponentBytes := make([]byte, 1)
-		rand.Read(exponentBytes)
+		rand.Read(exponentBytes) //nolint:staticcheck
 		bigExponent := big.NewInt(0).SetBytes(exponentBytes)
 		if rand.Intn(2) == 1 {
 			bigExponent.Neg(bigExponent)
@@ -260,7 +260,7 @@ func generateHexEncodedBigFloat() string {
 		encodedBigFloat = append(encodedBigFloat, negativeEncodedBigFloatPrefix[:]...)
 	}
 	randomExponentAndMantissa := make([]byte, 12)
-	rand.Read(randomExponentAndMantissa)
+	rand.Read(randomExponentAndMantissa) //nolint:staticcheck
 	encodedBigFloat = append(encodedBigFloat, randomExponentAndMantissa...)
 	hexEncodedBigFloat := hex.EncodeToString(encodedBigFloat)
 	return hexEncodedBigFloat
@@ -274,7 +274,7 @@ func generateHexEncodedBigFloatForPow() string {
 		encodedBigFloat = append(encodedBigFloat, negativeEncodedBigFloatForPowPrefix[:]...)
 	}
 	randomExponentAndMantissa := make([]byte, 9)
-	rand.Read(randomExponentAndMantissa)
+	rand.Read(randomExponentAndMantissa) //nolint:staticcheck
 	encodedBigFloat = append(encodedBigFloat, randomExponentAndMantissa...)
 	hexEncodedBigFloat := hex.EncodeToString(encodedBigFloat)
 	return hexEncodedBigFloat
