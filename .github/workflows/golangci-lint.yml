@@ -3,7 +3,7 @@ name: golangci-lint
 on:
   push:
     branches:
-      - drt/drwa/import-migration-check
+      - main
   pull_request:
     branches: [ main, feat/*, rc/* ]
 

@@ -3,7 +3,7 @@ name: Code-coverage
 on:
   push:
     branches:
-      - drt/drwa/import-migration-check
+      - main
   pull_request:
     branches: [ main, rc/*, feat/* ]
   workflow_dispatch:
