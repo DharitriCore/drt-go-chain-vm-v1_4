@@ -11,8 +11,8 @@ github.com/DharitriCore/drt-go-chain-scenario v0.0.0-20261204115010-71cbd7a791b4
 github.com/DharitriCore/drt-go-chain-scenario v0.0.0-20261204115010-71cbd7a791b4/go.mod h1:7Wq9r7eqd54PPrhc0oyZYlJzEzLDDQZ386mRzy1vmuQ=
 github.com/DharitriCore/drt-go-chain-storage v0.0.0-20261203105600-ed8e024b6c84 h1:rKd3AgH5pQnGnygRp23F1bYUtZem6dsWa7RwAGu4EGA=
 github.com/DharitriCore/drt-go-chain-storage v0.0.0-20261203105600-ed8e024b6c84/go.mod h1:Re1HuoxZe+mocQk3kyjW8wC9ikS2Bze+J6iDTvJqumE=
-github.com/DharitriCore/drt-go-chain-vm-common v0.0.0-20261203131428-0cad233e2e3d h1:dCSV66FKBKz9F+K0eI3INA1gdpcOXw4lk6fBGvR4x6c=
-github.com/DharitriCore/drt-go-chain-vm-common v0.0.0-20261203131428-0cad233e2e3d/go.mod h1:sCUyEviWAxSLP53KsGiWH8dfzU2UggAkTCvTFOzP3aE=
+github.com/DharitriCore/drt-go-chain-vm-common v0.0.0-20261211065715-dec31290452c h1:P9I3z8SpFdWZQER8CzOouH26xNu/P/ddRsF9TX3aa/s=
+github.com/DharitriCore/drt-go-chain-vm-common v0.0.0-20261211065715-dec31290452c/go.mod h1:sCUyEviWAxSLP53KsGiWH8dfzU2UggAkTCvTFOzP3aE=
 github.com/TwiN/go-color v1.4.1 h1:mqG0P/KBgHKVqmtL5ye7K0/Gr4l6hTksPgTgMk3mUzc=
 github.com/TwiN/go-color v1.4.1/go.mod h1:WcPf/jtiW95WBIsEeY1Lc/b8aaWoiqQpu5cf8WFxu+s=
 github.com/btcsuite/btcd v0.24.2 h1:aLmxPguqxza+4ag8R1I2nnJjSu2iFn/kqtHTIImswcY=

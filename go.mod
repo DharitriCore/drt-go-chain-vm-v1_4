@@ -9,7 +9,7 @@ require (
 	github.com/DharitriCore/drt-go-chain-logger v0.0.0-20261202121647-752f55496d4b
 	github.com/DharitriCore/drt-go-chain-scenario v0.0.0-20261204115010-71cbd7a791b4
 	github.com/DharitriCore/drt-go-chain-storage v0.0.0-20261203105600-ed8e024b6c84
-	github.com/DharitriCore/drt-go-chain-vm-common v0.0.0-20261203131428-0cad233e2e3d
+	github.com/DharitriCore/drt-go-chain-vm-common v0.0.0-20261211065715-dec31290452c
 	github.com/btcsuite/btcd/btcec/v2 v2.5.0
 	github.com/btcsuite/btcd/chaincfg/chainhash v1.2.0
 	github.com/gin-gonic/gin v1.12.0
